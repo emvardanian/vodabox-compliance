@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Водабокс Черкаси: план після перевірки ДПСС</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <div class="brand">
+      <span class="logo">💧</span>
+      <div>
+        <h1>План після перевірки Держпродспоживслужби</h1>
+        <p>Точка продажу питної води, франшиза "Водабокс", павільйон 30 кв. м, Черкаси</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="mode" class="pill pill-slate">...</span>
+      <button id="print" class="btn">Друк</button>
+      <button id="export" class="btn">Експорт</button>
+    </div>
+  </div>
+</header>
+
+<div id="banner" class="banner" hidden></div>
+
+<main class="wrap">
+
+  <section class="panel settings">
+    <label>Форма<select id="entity">
+      <option value="fop">ФОП</option>
+      <option value="tov">ТОВ</option>
+    </select></label>
+    <label>Дата перевірки<input id="inspection" type="date"></label>
+    <label>Строк припису<input id="deadline" type="date"></label>
+  </section>
+
+  <section id="stats" class="stats"></section>
+
+  <section class="panel">
+    <h2 class="section-title">Ризики за ціною помилки</h2>
+    <p class="section-sub">
+      Ризик закривається, коли виконано всі його завдання. Суми взяті зі статті 65 Закону № 2042-VIII,
+      розрахунок від МЗП 2026 = 8 647 грн. Це шкала пріоритету, а не прогноз сукупного штрафу:
+      юридично санкції накладають за конкретними складами, а не сумують механічно.
+    </p>
+    <ul id="risks" class="risks"></ul>
+  </section>
+
+  <nav class="filters">
+    <button class="chip-btn is-active" data-filter="all">Усі</button>
+    <button class="chip-btn" data-filter="todo">Не почато</button>
+    <button class="chip-btn" data-filter="doing">У роботі</button>
+    <button class="chip-btn" data-filter="done">Готово</button>
+  </nav>
+
+  <div id="phases"></div>
+
+  <section class="panel">
+    <h2 class="section-title">Постійний режим після 14 днів</h2>
+    <table class="routine"><tbody id="routine"></tbody></table>
+  </section>
+
+  <section class="panel panel-warn">
+    <h2 class="section-title">Чого не робити</h2>
+    <ul id="donts" class="donts"></ul>
+  </section>
+
+  <footer class="foot">
+    <p>
+      Документ не є юридичним висновком. Він показує, які органи мають законну підставу прийти
+      і що саме перевірятимуть. Перед рішеннями з високою ціною помилки звіряйтеся з чинними
+      редакціями актів на дату.
+    </p>
+    <p class="foot-src">
+      Джерела: Закон № 2042-VIII, Закон № 771/97-ВР, Закон № 2918-III, ДСанПіН 2.2.4-171-10,
+      постанови КМУ № 896, № 374, № 303, № 559, Закон № 265/95-ВР.
+    </p>
+  </footer>
+</main>
+
+<script type="module" src="./src/app.js"></script>
+</body>
+</html>

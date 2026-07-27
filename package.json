@@ -1,0 +1,14 @@
+{
+  "name": "vodabox-compliance",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Трекер плану дій після перевірки Держпродспоживслужби",
+  "scripts": {
+    "test": "node tests/smoke.mjs",
+    "dev": "python3 -m http.server 5173"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
