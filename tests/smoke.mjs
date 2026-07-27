@@ -38,7 +38,11 @@ check('рендер завдань', $$('.task').length === 33, `${$$('.task').l
 check('рендер ризиків', $$('.risk').length === 9, `${$$('.risk').length}`);
 check('рендер рутини', $$('#routine tr').length === 7, `${$$('#routine tr').length}`);
 check('рендер заборон', $$('#donts li').length === 7, `${$$('#donts li').length}`);
-check('режим локальний', $('#mode').textContent === 'Локально', $('#mode').textContent);
+// У jsdom немає мережевого import(), тому Supabase недоступний.
+// Це і є перевірка деградації: застосунок мусить лишитись робочим на localStorage.
+check('фолбек на локальне збереження', $('#mode').textContent === 'Локально', $('#mode').textContent);
+check('користувач попереджений банером', !$('#banner').hidden && /Supabase/.test($('#banner').textContent),
+  `hidden=${$('#banner').hidden} text=${$('#banner').textContent}`);
 check('прогрес 0%', $('.stat-value').textContent === '0%', $('.stat-value').textContent);
 
 const openMoney = $$('.stat-value')[1].textContent;
@@ -71,15 +75,6 @@ check('прогрес оновився', $('.stat-value').textContent === '3%', 
 const saved = JSON.parse(window.localStorage.getItem('vodabox:vodabox-cherkasy:tasks') || '{}');
 check('стан збережено локально', saved['d1-1']?.status === 'done', JSON.stringify(saved));
 
-// Перемикання ФОП -> ТОВ
-const sel = $('#entity');
-sel.value = 'tov';
-sel.dispatchEvent(new window.Event('change', { bubbles: true }));
-await new Promise((r) => setTimeout(r, 50));
-const moneyTov = $$('.stat-value')[1].textContent;
-check('ТОВ дає більшу суму', moneyTov !== money2, `${money2} -> ${moneyTov}`);
-console.log('     ТОВ:', moneyTov);
-
 // Фільтр "готово"
 $$('[data-filter]').find((b) => b.dataset.filter === 'done')
   .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
@@ -90,7 +85,10 @@ check('фільтр "готово" лишає 1 завдання', $$('.task').l
 $$('[data-filter]').find((b) => b.dataset.filter === 'all')
   .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 const dl = $('#deadline');
-const future = new Date(Date.now() + 5 * 86400000).toISOString().slice(0, 10);
+// Дату будуємо з локальних компонентів: toISOString дав би UTC і зсув на добу.
+const f = new Date();
+f.setDate(f.getDate() + 5);
+const future = `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
 dl.value = future;
 dl.dispatchEvent(new window.Event('change', { bubbles: true }));
 await new Promise((r) => setTimeout(r, 50));

@@ -18,11 +18,9 @@ create table if not exists public.vodabox_task_state (
 
 create table if not exists public.vodabox_settings (
   board_id        text        primary key,
-  entity          text        not null default 'fop',
   deadline        date,
   inspection_date date,
-  updated_at      timestamptz not null default now(),
-  constraint vodabox_entity_valid check (entity in ('fop', 'tov'))
+  updated_at      timestamptz not null default now()
 );
 
 alter table public.vodabox_task_state enable row level security;

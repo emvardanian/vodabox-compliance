@@ -13,15 +13,19 @@ python3 -m http.server 5173
 
 Модулі ES вимагають http, з `file://` не працюватиме.
 
-## Підключення Supabase
+## Supabase
 
-1. Створити проєкт на supabase.com.
-2. SQL Editor -> виконати `supabase/schema.sql`.
-3. Settings -> API -> скопіювати Project URL і anon public key.
-4. Вписати їх у `src/config.js`.
+Підключено до окремого проєкту `vodabox-compliance` (org VardiTech, eu-central-1),
+схема з `supabase/schema.sql` уже застосована. Ключі лежать у `src/config.js`.
 
-Поки поля в `config.js` порожні, трекер зберігає стан у `localStorage` браузера,
-тобто працює одразу, але дані живуть тільки в одному браузері.
+Якщо треба перепідключити до іншого проєкту:
+
+1. SQL Editor -> виконати `supabase/schema.sql`.
+2. Settings -> API -> скопіювати Project URL і publishable (anon) key.
+3. Вписати їх у `src/config.js`.
+
+Якщо обидва поля в `config.js` порожні або база недоступна, трекер автоматично
+переходить на `localStorage` і показує банер. Дані тоді живуть в одному браузері.
 
 ## Про ключі
 

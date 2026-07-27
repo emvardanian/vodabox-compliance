@@ -8,7 +8,6 @@ import {
 const SUPABASE_ESM = 'https://esm.sh/@supabase/supabase-js@2';
 
 export const DEFAULT_SETTINGS = Object.freeze({
-  entity: 'fop',
   deadline: '',
   inspectionDate: '',
 });
@@ -74,7 +73,7 @@ export async function loadAll() {
   try {
     const [taskRes, setRes] = await Promise.all([
       client.from(TABLE_TASKS).select('task_id,status,note').eq('board_id', boardId),
-      client.from(TABLE_SETTINGS).select('entity,deadline,inspection_date').eq('board_id', boardId).maybeSingle(),
+      client.from(TABLE_SETTINGS).select('deadline,inspection_date').eq('board_id', boardId).maybeSingle(),
     ]);
     if (taskRes.error) throw taskRes.error;
     if (setRes.error) throw setRes.error;
@@ -85,7 +84,6 @@ export async function loadAll() {
     }
     const settings = setRes.data
       ? {
-        entity: setRes.data.entity ?? DEFAULT_SETTINGS.entity,
         deadline: setRes.data.deadline ?? '',
         inspectionDate: setRes.data.inspection_date ?? '',
       }
@@ -121,7 +119,6 @@ export async function saveSettings(settings) {
 
   const { error } = await client.from(TABLE_SETTINGS).upsert({
     board_id: boardId,
-    entity: settings.entity,
     deadline: settings.deadline || null,
     inspection_date: settings.inspectionDate || null,
     updated_at: new Date().toISOString(),

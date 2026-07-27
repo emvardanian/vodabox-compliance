@@ -17,7 +17,7 @@ const taskState = (id) => state.tasks[id] ?? { status: 'todo', note: '' };
 const money = (n) => n.toLocaleString('uk-UA').replace(/ /g, ' ');
 
 function riskFine(risk) {
-  return state.settings.entity === 'tov' ? risk.tov : risk.fop;
+  return risk.fop;
 }
 
 function riskIsOpen(risk) {
@@ -167,7 +167,6 @@ function renderBanner() {
 }
 
 function renderControls() {
-  $('#entity').value = state.settings.entity;
   $('#deadline').value = state.settings.deadline;
   $('#inspection').value = state.settings.inspectionDate;
   for (const btn of document.querySelectorAll('[data-filter]')) {
@@ -238,10 +237,6 @@ function bind() {
     if (e.target.matches('textarea.note')) onNoteInput(e.target.dataset.task, e.target.value);
   });
 
-  $('#entity').addEventListener('change', (e) => {
-    state.settings = { ...state.settings, entity: e.target.value };
-    persistSettings(); renderStats(); renderRisks();
-  });
   $('#deadline').addEventListener('change', (e) => {
     state.settings = { ...state.settings, deadline: e.target.value };
     persistSettings(); renderStats();
